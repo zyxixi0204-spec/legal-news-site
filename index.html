@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>法律监管资讯看板</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --ink: #1f2933;
+      --muted: #667085;
+      --line: #d9dee7;
+      --accent: #0f766e;
+      --accent-soft: #dff4f1;
+      --warn: #9a3412;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    header {
+      background: #102a43;
+      color: white;
+      padding: 28px 32px 22px;
+    }
+    .header-inner, main { max-width: 1280px; margin: 0 auto; }
+    h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; letter-spacing: 0; }
+    .subtitle { color: #cbd5e1; margin: 0; font-size: 14px; }
+    main { padding: 24px 32px 40px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .stat span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+    .stat strong { display: block; font-size: 24px; line-height: 1.1; }
+    .toolbar {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+    }
+    input[type="search"] {
+      width: 100%;
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0 12px;
+      font-size: 14px;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    button {
+      min-height: 36px;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 0 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.active { border-color: var(--accent); background: var(--accent-soft); color: #064e46; }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 18px;
+      align-items: start;
+    }
+    .table-wrap {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { border-bottom: 1px solid var(--line); padding: 11px 12px; vertical-align: top; font-size: 13px; }
+    th { background: #f8fafc; text-align: left; color: #475467; font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    .date { width: 96px; white-space: nowrap; }
+    .country { width: 118px; }
+    .title { width: 22%; }
+    .summary { width: 32%; color: #344054; }
+    .link { width: 78px; }
+    a { color: #0b5cad; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    aside {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    aside h2 { font-size: 16px; margin: 0 0 12px; }
+    aside ul { list-style: none; padding: 0; margin: 0; }
+    aside li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    aside li:last-child { border-bottom: 0; }
+    .note { margin-top: 14px; color: var(--warn); font-size: 13px; line-height: 1.5; }
+    .empty { padding: 32px; text-align: center; color: var(--muted); }
+    @media (max-width: 980px) {
+      header { padding: 22px 18px; }
+      main { padding: 18px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolbar { grid-template-columns: 1fr; }
+      .filters { justify-content: flex-start; }
+      .layout { grid-template-columns: 1fr; }
+      .table-wrap { overflow-x: auto; }
+      table { min-width: 980px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>法律监管资讯看板</h1>
+      <p class="subtitle">生成时间：2026-05-15 16:05:49；数据来源：官方监管网站采集与 Ofcom 官方页面补充。</p>
+    </div>
+  </header>
+  <main>
+    <section class="stats" aria-label="Overview">
+      <div class="stat"><span>资讯总数</span><strong>14</strong></div>
+      <div class="stat"><span>国家/地区</span><strong>3</strong></div>
+      <div class="stat"><span>监管机构</span><strong>3</strong></div>
+      <div class="stat"><span>最新日期</span><strong>2026-05-14</strong></div>
+    </section>
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="搜索标题、中文摘要、监管机构或国家">
+      <div class="filters">
+        <button class="filter-button active" data-country="all">全部</button>
+        <button class="filter-button" data-country="European Union">European Union</button>
+<button class="filter-button" data-country="United Kingdom">United Kingdom</button>
+<button class="filter-button" data-country="United States">United States</button>
+      </div>
+    </section>
+    <section class="layout">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="date">日期</th>
+              <th class="country">国家/地区</th>
+              <th>监管机构</th>
+              <th class="title">中文标题</th>
+              <th class="summary">中文摘要</th>
+              <th class="link">链接</th>
+            </tr>
+          </thead>
+          <tbody id="news-body"></tbody>
+        </table>
+        <div id="empty" class="empty" hidden>没有匹配的资讯。</div>
+      </div>
+      <aside>
+        <h2>来源分布</h2>
+        <ul><li><span>Ofcom</span><strong>5</strong></li>
+<li><span>Federal Trade Commission</span><strong>5</strong></li>
+<li><span>European Commission Digital Strategy</span><strong>4</strong></li></ul>
+        <p class="note">Ofcom 对脚本直连返回 403，相关记录由官方页面内容补充，表格内保留了运行提示。</p>
+      </aside>
+    </section>
+  </main>
+  <script>
+    const rows = [{"国家/地区": "United Kingdom", "监管机构": "Ofcom", "发布日期": "2026-05-14", "新闻标题": "Stronger protections for UK audiences under new content and accessibility standards for streaming services", "中文标题": "英国流媒体服务将适用更强内容和无障碍标准保护", "摘要": "Ofcom 发布媒体法下针对主要流媒体服务的内容标准和无障碍要求，包括字幕、音频描述和手语等义务。", "中文摘要": "Ofcom 发布媒体法下针对主要流媒体服务的内容标准和无障碍要求，包括字幕、音频描述和手语等义务。", "链接": "https://www.ofcom.org.uk/tv-radio-and-on-demand/accessibility/stronger-protections-for-uk-audiences-under-new-content-and-accessibility-standards-for-streaming-services", "法律原文归档": "reports/archive/2026-05-14-united-kingdom-stronger-protections-for-uk-audiences-under-new-content-and-accessibility-standa-2.md", "运行提示": "Added from official Ofcom page because direct script fetch returned HTTP 403"}, {"国家/地区": "United States", "监管机构": "Federal Trade Commission", "发布日期": "2026-05-13", "新闻标题": "Lead Defendants in the IM Mastery Academy MLM Scheme to Turn Over Tens of Millions of Dollars in Assets to Settle FTC Charges", "中文标题": "IM Mastery Academy 传销案主要被告将交出数千万美元资产以和解 FTC 指控", "摘要": "发布日期：2026-05-13。 “Today’s action reflects the Federal Trade Commission’s steadfast commitment to protecting our markets and consumers from deceptive schemes that take advantage of Americans seeking legitimate financial opportunities,” said Christopher Mufarrige, Director of the FTC’s Bureau of Consumer Protection. “As the facts of this case demonstrate, consumers should be cautious when encountering money-making opp…", "中文摘要": "美国 FTC 宣布，IM Mastery Academy 传销案的主要被告将交出数千万美元资产，用于解决其涉嫌通过欺骗性赚钱机会误导消费者的指控。", "链接": "https://www.ftc.gov/news-events/news/press-releases/2026/05/lead-defendants-im-mastery-academy-mlm-scheme-turn-over-tens-millions-dollars-assets-settle-ftc", "法律原文归档": "reports/archive/2026-05-13-united-states-lead-defendants-in-the-im-mastery-academy-mlm-scheme-to-turn-over-tens-of-millio-2.md", "运行提示": ""}, {"国家/地区": "United Kingdom", "监管机构": "Ofcom", "发布日期": "2026-05-13", "新闻标题": "Ofcom investigates two porn sites under age-check rules", "中文标题": "Ofcom 根据年龄核验规则调查两家色情网站", "摘要": "Ofcom 对两家色情网站服务提供者启动调查，评估其是否遵守英国《在线安全法》下的年龄核验要求。", "中文摘要": "Ofcom 对两家色情网站服务提供者启动调查，评估其是否遵守英国《在线安全法》下的年龄核验要求。", "链接": "https://www.ofcom.org.uk/online-safety/protecting-children/ofcom-investigates-two-porn-sites-under-age-check-rules?language=en", "法律原文归档": "reports/archive/2026-05-13-united-kingdom-ofcom-investigates-two-porn-sites-under-age-check-rules-2.md", "运行提示": "Added from official Ofcom page because direct script fetch returned HTTP 403"}, {"国家/地区": "United Kingdom", "监管机构": "Ofcom", "发布日期": "2026-05-13", "新闻标题": "Ofcom fines online suicide forum GBP 950,000", "中文标题": "Ofcom 对在线自杀论坛罚款 95 万英镑", "摘要": "Ofcom 因在线自杀论坛未履行《在线安全法》下关于非法内容风险评估和缓释的义务，对其处以 95 万英镑罚款。", "中文摘要": "Ofcom 因在线自杀论坛未履行《在线安全法》下关于非法内容风险评估和缓释的义务，对其处以 95 万英镑罚款。", "链接": "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/ofcom-fines-online-suicide-forum-950000", "法律原文归档": "reports/archive/2026-05-13-united-kingdom-ofcom-fines-online-suicide-forum-gbp-950-000-2.md", "运行提示": "Added from official Ofcom page because direct script fetch returned HTTP 403"}, {"国家/地区": "United States", "监管机构": "Federal Trade Commission", "发布日期": "2026-05-12", "新闻标题": "Shutterstock to Pay $35 Million to Settle FTC Allegations Over Illegal Subscription and Cancellation Practices", "中文标题": "Shutterstock 将支付 3500 万美元以和解 FTC 关于非法订阅和取消做法的指控", "摘要": "发布日期：2026-05-12。 Online licensing platform allegedly charged consumers without their consent, failed to disclose auto-renewals and cancellation charges, and made cancelling difficult Federal government websites often end in .gov or .mil. Before sharing sensitive information, make sure you’re on a federal government site. ensures that you are connecting to the official website and that any information you provide is…", "中文摘要": "美国 FTC 指控 Shutterstock 未充分披露自动续订和取消费用，并使消费者取消订阅变得困难；公司将支付 3500 万美元达成和解。", "链接": "https://www.ftc.gov/news-events/news/press-releases/2026/05/shutterstock-pay-35-million-settle-ftc-allegations-over-illegal-subscription-cancellation-practices", "法律原文归档": "reports/archive/2026-05-12-united-states-shutterstock-to-pay-35-million-to-settle-ftc-allegations-over-illegal-subscripti-2.md", "运行提示": ""}, {"国家/地区": "United Kingdom", "监管机构": "Ofcom", "发布日期": "2026-05-12", "新闻标题": "Consultation: Proposals to update Ofcom General Statement of Policy under section 105Y", "中文标题": "咨询：Ofcom 拟更新第 105Y 条下的一般政策声明", "摘要": "Ofcom 就通信服务提供商安全和韧性义务相关政策声明更新征求意见，涉及电信安全框架下的合规指引。", "中文摘要": "Ofcom 就通信服务提供商安全和韧性义务相关政策声明更新征求意见，涉及电信安全框架下的合规指引。", "链接": "https://www.ofcom.org.uk/consultations-and-statements", "法律原文归档": "reports/archive/2026-05-12-united-kingdom-consultation-proposals-to-update-ofcom-general-statement-of-policy-under-section-2.md", "运行提示": "Added from official Ofcom page because direct script fetch returned HTTP 403"}, {"国家/地区": "United Kingdom", "监管机构": "Ofcom", "发布日期": "2026-05-12", "新闻标题": "Consultation: Online Safety - Additional Safety Measures", "中文标题": "咨询：在线安全额外安全措施", "摘要": "Ofcom 更新在线安全额外措施咨询材料，涉及在线服务提供者行为准则和安全义务的拟议调整。", "中文摘要": "Ofcom 更新在线安全额外措施咨询材料，涉及在线服务提供者行为准则和安全义务的拟议调整。", "链接": "https://www.ofcom.org.uk/consultations-and-statements", "法律原文归档": "reports/archive/2026-05-12-united-kingdom-consultation-online-safety-additional-safety-measures-2.md", "运行提示": "Added from official Ofcom page because direct script fetch returned HTTP 403"}, {"国家/地区": "European Union", "监管机构": "European Commission Digital Strategy", "发布日期": "2026-05-12", "新闻标题": "Executive Vice-President Virkkunen in Cannes to support 19 EU-backed films and engage with audiovisual industry", "中文标题": "欧委会执行副主席 Virkkunen 赴戛纳支持 19 部欧盟资助影片并接触视听行业", "摘要": "发布日期：2026-05-12。 Executive Vice-President Virkkunen in Cannes to support 19 EU-backed films and engage with audiovisual industry Henna Virkkunen, Executive Vice-President for Technological Sovereignty, Security and Democracy, is attending the Cannes Film Festival this year to engage with the audiovisual industry on media policy. She will meet key institutional and industry stakeholders, interact with creators and in…", "中文摘要": "欧委会执行副主席 Virkkunen 参加戛纳电影节，与视听行业和机构代表交流媒体政策，并支持欧盟资助影片。", "链接": "https://digital-strategy.ec.europa.eu/en/news/executive-vice-president-virkkunen-cannes-support-19-eu-backed-films-and-engage-audiovisual", "法律原文归档": "reports/archive/2026-05-12-european-union-executive-vice-president-virkkunen-in-cannes-to-support-19-eu-backed-films-and-e-2.md", "运行提示": ""}, {"国家/地区": "European Union", "监管机构": "European Commission Digital Strategy", "发布日期": "2026-05-12", "新闻标题": "Children’s protection online is high priority for 92% of Europeans", "中文标题": "92% 欧洲人认为加强儿童在线保护是高度优先事项", "摘要": "发布日期：2026-05-12。 Children’s protection online is high priority for 92% of Europeans A strong continuing trend has emerged across Europe: 92% of Europeans consider the need to further strengthen children and young people’s protection online as a top policy priority. Protecting children is a high priority for 92% of Europeans", "中文摘要": "欧盟发布调查相关资讯，显示 92% 的欧洲人认为进一步加强儿童和青少年在线保护是重要政策优先事项。", "链接": "https://digital-strategy.ec.europa.eu/en/news/childrens-protection-online-high-priority-92-europeans", "法律原文归档": "reports/archive/2026-05-12-european-union-children-s-protection-online-is-high-priority-for-92-of-europeans-2.md", "运行提示": ""}, {"国家/地区": "United States", "监管机构": "Federal Trade Commission", "发布日期": "2026-05-11", "新闻标题": "FTC and Illinois Take Action to Stop Deceptive Conduct by Company that Created Thousands of Business Listings of Fake Local Home Repair Businesses", "中文标题": "FTC 与伊利诺伊州采取行动，制止虚假本地家装维修商户列表的欺骗性行为", "摘要": "发布日期：2026-05-11。 Tens of thousands of consumers searching for local home repair service companies have been diverted to the defendants’ business profiles, which include common keywords used to search for such services, including “electrical services,” “plumbing,” “heating and cooling” and “garage door repair,” the complaint alleges. Consumers who reach the defendants’ business profiles allegedly see fabricated five-…", "中文摘要": "美国 FTC 和伊利诺伊州指控相关公司创建大量虚假的本地家装维修企业列表，误导消费者联系并使用其服务。", "链接": "https://www.ftc.gov/news-events/news/press-releases/2026/05/ftc-illinois-take-action-stop-deceptive-conduct-company-created-thousands-business-listings-fake", "法律原文归档": "reports/archive/2026-05-11-united-states-ftc-and-illinois-take-action-to-stop-deceptive-conduct-by-company-that-created-t-2.md", "运行提示": ""}, {"国家/地区": "United States", "监管机构": "Federal Trade Commission", "发布日期": "2026-05-11", "新闻标题": "FTC Chairman Ferguson Advises Companies to Comply with the Take It Down Act", "中文标题": "FTC 主席 Ferguson 提醒企业遵守《Take It Down Act》", "摘要": "发布日期：2026-05-11。 Federal Trade Commission Chairman Andrew N. Ferguson sent letters today to more than a dozen prominent technology companies reminding businesses of their obligation to comply fully with the Take It Down Act (TIDA) no later than May 19. Signed into law last year by President Donald J. Trump with the strong support of First Lady Melania Trump, TIDA requires covered platforms to establish a process all…", "中文摘要": "美国 FTC 主席向多家科技公司发函，提醒其按期遵守《Take It Down Act》下关于移除特定非自愿私密图像内容的义务。", "链接": "https://www.ftc.gov/news-events/news/press-releases/2026/05/ftc-chairman-ferguson-advises-companies-comply-take-it-down-act", "法律原文归档": "reports/archive/2026-05-11-united-states-ftc-chairman-ferguson-advises-companies-to-comply-with-the-take-it-down-act-2.md", "运行提示": ""}, {"国家/地区": "European Union", "监管机构": "European Commission Digital Strategy", "发布日期": "2026-05-11", "新闻标题": "Executive Vice-President Virkkunen hosts Twin It! event celebrating digitisation of cultural heritage", "中文标题": "欧委会执行副主席 Virkkunen 主持 Twin It! 活动，庆祝文化遗产数字化成果", "摘要": "发布日期：2026-05-11。 Executive Vice-President Virkkunen hosts Twin It! event celebrating digitisation of cultural heritage The Executive Vice-President for Technological Sovereignty, Security and Democracy, Henna Virkkunen, alongside Cyprus' Deputy Minister of culture, Vasiliki Kassiandou, on behalf of the Council of the EU, will host Twin It! II event to close the two-part campaign and showcase the achievements in digi…", "中文摘要": "欧委会执行副主席 Virkkunen 主持 Twin It! II 活动，展示欧盟文化遗产数字化项目成果，并与成员国和行业代表交流。", "链接": "https://digital-strategy.ec.europa.eu/en/news/executive-vice-president-virkkunen-hosts-twin-it-event-celebrating-digitisation-cultural-heritage", "法律原文归档": "reports/archive/2026-05-11-european-union-executive-vice-president-virkkunen-hosts-twin-it-event-celebrating-digitisation--2.md", "运行提示": ""}, {"国家/地区": "United States", "监管机构": "Federal Trade Commission", "发布日期": "2026-05-08", "新闻标题": "FTC Chairman Ferguson Issues Noncompete Warning Letter to Mortgage Connect", "中文标题": "FTC 主席 Ferguson 向 Mortgage Connect 发出竞业限制警示信", "摘要": "发布日期：2026-05-08。 FTC Chairman Ferguson Issues Noncompete Warning Letter to Mortgage Connect Federal government websites often end in .gov or .mil. Before sharing sensitive information, make sure you’re on a federal government site. ensures that you are connecting to the official website and that any information you provide is encrypted and transmitted securely.", "中文摘要": "美国 FTC 主席就竞业限制问题向 Mortgage Connect 发出警示信，提示企业审查相关用工限制安排的合规风险。", "链接": "https://www.ftc.gov/news-events/news/press-releases/2026/05/ftc-chairman-ferguson-issues-noncompete-warning-letter-mortgage-connect", "法律原文归档": "reports/archive/2026-05-08-united-states-ftc-chairman-ferguson-issues-noncompete-warning-letter-to-mortgage-connect-2.md", "运行提示": ""}, {"国家/地区": "European Union", "监管机构": "European Commission Digital Strategy", "发布日期": "2026-05-08", "新闻标题": "Commission opens consultation on draft guidelines for AI transparency obligations", "中文标题": "欧委会就人工智能透明度义务指南草案启动征求意见", "摘要": "发布日期：2026-05-08。 Commission opens consultation on draft guidelines for AI transparency obligations From 2 August 2026, people in the European Union will have to be informed when they are interacting with artificial intelligence (AI) systems or exposed to certain AI-generated or manipulated content. The European Commission published", "中文摘要": "欧委会就《人工智能法》下透明度义务指南草案征求意见，涉及用户与 AI 系统互动或接触 AI 生成/操纵内容时的信息告知要求。", "链接": "https://digital-strategy.ec.europa.eu/en/news/commission-opens-consultation-draft-guidelines-ai-transparency-obligations", "法律原文归档": "reports/archive/2026-05-08-european-union-commission-opens-consultation-on-draft-guidelines-for-ai-transparency-obligation-2.md", "运行提示": ""}];
+    let activeCountry = "all";
+    const tbody = document.getElementById("news-body");
+    const empty = document.getElementById("empty");
+    const search = document.getElementById("search");
+    const buttons = Array.from(document.querySelectorAll(".filter-button"));
+
+    function esc(value) {
+      return String(value || "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[char]));
+    }
+
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const filtered = rows.filter(row => {
+        const countryOk = activeCountry === "all" || row["国家/地区"] === activeCountry;
+        const text = [
+          row["国家/地区"], row["监管机构"], row["发布日期"], row["新闻标题"],
+          row["中文标题"], row["摘要"], row["中文摘要"]
+        ].join(" ").toLowerCase();
+        return countryOk && (!query || text.includes(query));
+      });
+      tbody.innerHTML = filtered.map(row => `
+        <tr>
+          <td class="date">${esc(row["发布日期"])}</td>
+          <td class="country">${esc(row["国家/地区"])}</td>
+          <td>${esc(row["监管机构"])}</td>
+          <td class="title">${esc(row["中文标题"] || row["新闻标题"])}</td>
+          <td class="summary">${esc(row["中文摘要"] || row["摘要"])}</td>
+          <td class="link"><a href="${esc(row["链接"])}" target="_blank" rel="noopener">打开</a></td>
+        </tr>
+      `).join("");
+      empty.hidden = filtered.length > 0;
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        activeCountry = button.dataset.country;
+        buttons.forEach(item => item.classList.toggle("active", item === button));
+        render();
+      });
+    });
+    search.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
